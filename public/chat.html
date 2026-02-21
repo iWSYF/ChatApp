@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>الشات</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .chat-wrap{display:flex;flex-direction:column;gap:12px}
+    .messages{
+      height:360px; overflow:auto;
+      border:1px solid #e5e7eb; border-radius:12px;
+      padding:12px; background:#fff;
+    }
+    .msg-row{margin:8px 0}
+    .msg-name{font-weight:700; margin-left:6px}
+    .msg-text{color:#111827}
+    .composer{display:flex; gap:10px}
+    .composer input{flex:1}
+    .topbar{display:flex; justify-content:space-between; align-items:center; margin-bottom:6px}
+    .small{color:#6b7280; font-size:13px}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="card chat-wrap">
+      <div class="topbar">
+        <div>
+          <div class="title" style="margin:0;font-size:28px;">شات الأصدقاء</div>
+          <div class="small" id="who"></div>
+        </div>
+        <a class="link" href="/">رجوع</a>
+      </div>
+
+      <div class="messages" id="messages"></div>
+
+      <form id="form" class="composer">
+        <label class="field" style="flex:1;margin:0">
+          <input id="input" placeholder="اكتب رسالتك..." autocomplete="off" />
+        </label>
+        <button class="btn" style="width:120px" type="submit">إرسال</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    // اسم بسيط من localStorage (بنربطه بتسجيل الدخول بعدين)
+    const name = localStorage.getItem("chat_name") || "ضيف";
+    document.getElementById("who").textContent = "مُسجّل كـ: " + name;
+
+    const socket = io();
+    const messages = document.getElementById("messages");
+    const form = document.getElementById("form");
+    const input = document.getElementById("input");
+
+    function addMessage({name, message}) {
+      const div = document.createElement("div");
+      div.className = "msg-row";
+      div.innerHTML = `<span class="msg-name">${name}:</span> <span class="msg-text">${message}</span>`;
+      messages.appendChild(div);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    socket.on("chat:message", (payload) => addMessage(payload));
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const message = input.value.trim();
+      if (!message) return;
+      socket.emit("chat:message", { name, message });
+      input.value = "";
+    });
+  </script>
+</body>
+</html>

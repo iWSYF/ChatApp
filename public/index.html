@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>تسجيل الدخول</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="card">
+      <div class="brand">
+        <div class="logo">U</div>
+        <div class="brand-name">سجل في موقع عمك وائل </div>
+      </div>
+
+      <h1 class="title">تسجيل الدخول</h1>
+      <p class="subtitle">مستخدم جديد؟ <a href="register.html" class="link">إنشاء حساب في موقع عمي وائل</a></p>
+
+      <form id="loginForm" class="form">
+        <label class="field">
+          <span class="icon">✉️</span>
+          <input id="email" type="email" placeholder="اكتب ايميلك هنا يا سبك" required />
+        </label>
+
+        <label class="field">
+          <span class="icon">🔒</span>
+          <input id="password" type="password" placeholder="اخلصنا حط الباسوورد" required minlength="6" />
+          <button type="button" id="togglePwd" class="eye" aria-label="إظهار كلمة المرور">👁️</button>
+        </label>
+
+        <a href="#" class="forgot">نسيت كلمة المرور يا دلخ؟</a>
+
+        <button class="btn" type="submit" id="loginBtn">دخول</button>
+
+        <p class="msg" id="msg"></p>
+
+        <div class="divider">
+          <span></span><em>أو</em><span></span>
+        </div>
+
+        <p class="terms">
+          بتسجيل دخولك أنت توافق على
+          <a href="#" class="link">شروط الخدمة</a> و
+          <a href="#" class="link">سياسة الخصوصية</a>.
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
